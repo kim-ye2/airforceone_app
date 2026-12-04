@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>에어포스원 작업 일정 관리</title>
+
+    <!-- css -->
+    <link rel="stylesheet" href="../css/default.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- jq -->
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/pub.js"></script>
+</head>
+
+<body>
+    <div id="wrap">
+
+        <!--- Header // S --->
+        <div id="header" class="sub">
+            <div class="header_in">
+                <h1>작업 일정 관리</h1>
+                <button type="button" class="btn_menu"><span></span><span></span><span></span><em class="blind">메뉴 열기</em></button>
+            </div>
+        </div>
+        <!--- Header // E --->
+
+        <!-- 모바일 Menu // S -->
+        <div id="menuArea">
+            <div class="menuList">
+                <button type="button" class="btnMenu_mClose" title="메뉴 닫기">Close</button>
+                <p class="menu_tit">메뉴</p>
+                <ul class="list">
+                    <li><a href="work_list.html">작업 요청 내역</a></li>
+                    <li class="on"><a href="work_schedule.html">작업 일정 관리</a></li>
+                </ul>
+            </div>
+        </div>
+        <div id="grayLayer"></div>
+        <!-- 모바일 Menu // E -->
+
+        <!--- 날짜 선택 // S --->
+        <div class="date_nav">
+            <div class="inner">
+                <button type="button" class="btn_prev"><em class="blind">이전 날짜</em></button>
+                <div class="date_box">
+                    <span class="date_txt">2026.02.22</span>
+                </div>
+                <button type="button" class="btn_next"><em class="blind">다음 날짜</em></button>
+            </div>
+        </div>
+        <!--- 날짜 선택 // E --->
+
+        <!--- 작업 일정 // S --->
+        <div class="schedule_wrap">
+            <div class="timeline">
+                <ul class="time_list">
+                    <li><span>9시</span></li>
+                    <li><span>10시</span></li>
+                    <li><span>11시</span></li>
+                    <li><span>12시</span></li>
+                    <li><span>13시</span></li>
+                    <li><span>14시</span></li>
+                    <li><span>15시</span></li>
+                    <li><span>16시</span></li>
+                    <li><span>17시</span></li>
+                    <li><span>18시</span></li>
+                </ul>
+                <div class="event_list">
+                    <a href="" class="event" style="top:2px; height:156px;">
+                        <p class="event_tit">견적 실사</p>
+                        <p class="event_time">09:00 ~ 11:00</p>
+                        <dl><dt>고객사</dt><dd>LG전자</dd></dl>
+                        <dl><dt>주소지</dt><dd>서울시 은평구 역촌동</dd></dl>
+                    </a>
+                    <a href="" class="event type_work" style="top:322px; height:316px;">
+                        <p class="event_tit">본 작업</p>
+                        <p class="event_time">13:00 ~ 17:00</p>
+                        <dl><dt>고객사</dt><dd>한미약품</dd></dl>
+                        <dl><dt>주소지</dt><dd>서울시 은평구 응암동</dd></dl>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!--- 작업 일정 // E --->
+
+    </div>
+</body>
+</html>

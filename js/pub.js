@@ -1,59 +1,39 @@
-// pub.js
 $(function(){
 
-
-
-    // 헤더 메뉴 hover
-    $("#menu").mouseover(function(){
-        $("#header").addClass("up");
-    }).mouseleave(function(){
-        $("#header").removeClass("up");
+    // 셀렉트박스
+    $('.select_box .select_btn').on('click', function(){
+        var $box = $(this).closest('.select_box');
+        $('.select_box').not($box).removeClass('on');
+        $box.toggleClass('on');
+    });
+    $('.select_box .select_list button').on('click', function(){
+        var $this = $(this);
+        var $box = $this.closest('.select_box');
+        $box.find('.select_list li').removeClass('selected');
+        $this.parent().addClass('selected');
+        $box.find('.select_btn').text($this.text()).addClass('selected');
+        $box.removeClass('on');
+    });
+    $(document).on('click', function(e){
+        if(!$(e.target).closest('.select_box').length) $('.select_box').removeClass('on');
+    });
+    $(document).on('keydown', function(e){
+        if(e.key === 'Escape') $('.select_box').removeClass('on');
     });
 
-    // 스크롤 시 header bg
-    $(window).on('scroll', function(){
-        $('#header').toggleClass('bg', $(window).scrollTop() > 0);
-    }).trigger('scroll');
-
-
-    // 모바일 메뉴 열기
-    var scrollPos = 0;
-    $('.menuBtn.mo').on('click', function(e){
-        e.preventDefault();
-        scrollPos = $(window).scrollTop();
-        $('#menuArea').stop().fadeIn(300, function(){
-            $('.menuList').css('right', '0');
-        });    
+    // 모바일 메뉴
+    function menuOpen(){
+        $('#menuArea, #grayLayer').addClass('on');
+        $('body').addClass('lock');
+    }
+    function menuClose(){
+        $('#menuArea, #grayLayer').removeClass('on');
+        $('body').removeClass('lock');
+    }
+    $('.btn_menu').on('click', menuOpen);
+    $('.btnMenu_mClose, #grayLayer').on('click', menuClose);
+    $(document).on('keydown', function(e){
+        if(e.key === 'Escape') menuClose();
     });
-
-
-    // 모바일 메뉴 닫기
-    $('.btnMenu_mClose').on('click', function(){
-        $('.menuList').css('right', '-100%');
-        setTimeout(function(){
-            $('#menuArea').fadeOut(200);
-            $('html, body').css('overflow', '');
-            $('body').css({ 'position': '', 'top': '', 'width': '' });
-            $(window).scrollTop(scrollPos);
-        }, 400);
-    });
-
-
-    // 대메뉴 아코디언
-    $('.menuList .list > li > a.dropdown-toggle').on('click', function(e){
-        e.preventDefault();
-        var $sMenu = $(this).next('.sMenu');
-        if($sMenu.is(':visible')){
-            $sMenu.slideUp(300);
-            $(this).removeClass('active');
-        } else {
-            $('.menuList .sMenu').not($sMenu).slideUp(300);
-            $('.menuList .list > li > a.dropdown-toggle').not(this).removeClass('active');
-            $sMenu.slideUp(0).slideDown(300);
-            $(this).addClass('active');
-        }
-    });
-
-
 
 });
